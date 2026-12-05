@@ -4,6 +4,7 @@ import { WovenHero } from "./components/WovenHero";
 import { LayerRow } from "./components/LayerRow";
 import { FamilyMap } from "./components/FamilyMap";
 import { ProgramSection } from "./components/program/ProgramSection";
+import { epicCount, program } from "./data/program";
 import { evidenceLinks, gaps, layers, meta, notDoing, phases } from "./content";
 
 const nav = [
@@ -101,7 +102,7 @@ function App() {
               </div>
               <div>
                 <dt>8 条流</dt>
-                <dd>43 个 epic / 112 个控制任务</dd>
+                <dd>{epicCount} 个 epic / {program.tokenModel.controlTasks} 个控制任务</dd>
               </div>
               <div>
                 <dt>100B</dt>

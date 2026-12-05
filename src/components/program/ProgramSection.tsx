@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { ComponentType, KeyboardEvent } from "react";
-import { program, epicCount } from "../../data/program";
+import { program, epicCount, leafCount } from "../../data/program";
 import { ProgramOverview } from "./ProgramOverview";
 import { WorkstreamExplorer } from "./WorkstreamExplorer";
 import { BacklogTable } from "./BacklogTable";
@@ -12,7 +12,7 @@ import { OperatingModel } from "./OperatingModel";
 const tabs = [
   { id: "overview", label: "总览", hint: "容量、排期、里程碑" },
   { id: "workstreams", label: "工作流", hint: "8 条流、43 个 epic" },
-  { id: "backlog", label: "任务库", hint: "112 个控制任务" },
+  { id: "backlog", label: "任务库", hint: `${program.tokenModel.controlTasks} 个控制任务` },
   { id: "contracts", label: "契约", hint: "9 个公开原语" },
   { id: "evidence", label: "证据与门禁", hint: "插件分级、8 道门" },
   { id: "risk", label: "风险与预算", hint: "10 条风险、100B 分配" },
@@ -55,7 +55,8 @@ export function ProgramSection() {
         <h2>十二个月，一百亿</h2>
         <p className="deck">
           把前面的六个缺口展开成 100B token 的年度程序：8 条工作流、{epicCount} 个 epic、
-          {program.tokenModel.controlTasks} 个控制任务、1,293–1,842 个叶子任务。
+          {program.tokenModel.controlTasks} 个控制任务、
+          {leafCount.min.toLocaleString()}–{leafCount.max.toLocaleString()} 个叶子任务。
           每个任务都有验收、产物与预算，每个季度都有硬门禁。
         </p>
       </header>

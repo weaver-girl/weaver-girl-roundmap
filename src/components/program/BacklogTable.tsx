@@ -180,7 +180,7 @@ export function BacklogTable() {
       )}
 
       <p className="table-note">
-        规模单价：S 20M · M 40M · L 70M · XL 110M。叶子任务单价 48–68M，包含约 35%
+        规模单价：S 20M · M 40M · L 70M · XL 110M。叶子任务单价 41–60M，包含约 35%
         的测试、复现、评审与返工。任务状态目前全部为 planned，领取后改为 ready / active。
       </p>
     </div>

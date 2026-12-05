@@ -23,7 +23,9 @@
     "month": "M1",
     "title": "Finding 接口与分级字段",
     "size": "M",
-    "dependsOn": ["A-101"],
+    "dependsOn": [
+      "A-101"
+    ],
     "acceptance": "Finding 含 ruleId/severity/confidence/CWE/fingerprint/position；Java 8 可编译；Javadoc 完整；单测覆盖构造与不可变性。",
     "artifact": "weaver-girl-api/src/main/java/.../finding/Finding.java",
     "leafMin": 8,
@@ -39,7 +41,9 @@
     "month": "M1",
     "title": "RuleDescriptor 与源汇槽位",
     "size": "M",
-    "dependsOn": ["A-101"],
+    "dependsOn": [
+      "A-101"
+    ],
     "acceptance": "RuleDescriptor 能声明 source/sink/propagator/sanitizer 与匹配位置；序列化往返一致；非法规则在注册期拒绝。",
     "artifact": "weaver-girl-api/src/main/java/.../rule/RuleDescriptor.java",
     "leafMin": 8,
@@ -55,7 +59,9 @@
     "month": "M2",
     "title": "TaintPosition 与路径段模型",
     "size": "M",
-    "dependsOn": ["A-102"],
+    "dependsOn": [
+      "A-102"
+    ],
     "acceptance": "位置能表达参数/返回值/字段/局部变量；路径段可拼接且区间有界；序列化 ≤ 64 段时无损。",
     "artifact": "weaver-girl-api/src/main/java/.../taint/TaintPosition.java",
     "leafMin": 8,
@@ -71,7 +77,9 @@
     "month": "M2",
     "title": "TaintTag / tag-untag 契约",
     "size": "S",
-    "dependsOn": ["A-104"],
+    "dependsOn": [
+      "A-104"
+    ],
     "acceptance": "tag/untag 可组合、可查询、线程安全；与现有 Taint 传播兼容；有并发测试。",
     "artifact": "weaver-girl-api/src/main/java/.../taint/TaintTag.java",
     "leafMin": 4,
@@ -87,7 +95,9 @@
     "month": "M2",
     "title": "SourceRegistry / SinkRegistry SPI",
     "size": "L",
-    "dependsOn": ["A-103"],
+    "dependsOn": [
+      "A-103"
+    ],
     "acceptance": "源/汇可按规则注册、查询、去重；生命周期与插件加载/卸载一致；TCK 通过。",
     "artifact": "weaver-girl-api/src/main/java/.../registry/",
     "leafMin": 15,
@@ -103,7 +113,9 @@
     "month": "M2",
     "title": "RuleRegistry 与规则校验",
     "size": "M",
-    "dependsOn": ["A-103"],
+    "dependsOn": [
+      "A-103"
+    ],
     "acceptance": "规则注册、版本、启停、冲突检测可用；重复 ruleId 拒绝；校验错误带位置。",
     "artifact": "weaver-girl-api/src/main/java/.../registry/RuleRegistry.java",
     "leafMin": 8,
@@ -119,7 +131,9 @@
     "month": "M1",
     "title": "TCK 骨架与契约测试框架",
     "size": "L",
-    "dependsOn": ["A-101"],
+    "dependsOn": [
+      "A-101"
+    ],
     "acceptance": "TCK 可被任意实现依赖；至少 10 个 smoke 契约用例；CI 可独立运行。",
     "artifact": "weaver-girl-api-tck/",
     "leafMin": 15,
@@ -135,7 +149,10 @@
     "month": "M3",
     "title": "Finding 事件管线与 SinkObserver 桥",
     "size": "M",
-    "dependsOn": ["A-102", "A-106"],
+    "dependsOn": [
+      "A-102",
+      "A-106"
+    ],
     "acceptance": "finding 可从 sink 到 observer 全链路送达；旧 SinkObserver 无需改代码；背压与丢弃可观测。",
     "artifact": "weaver-girl-core/src/main/java/.../finding/",
     "leafMin": 8,
@@ -167,7 +184,9 @@
     "month": "M3",
     "title": "japicmp 基线与 CI 门禁",
     "size": "M",
-    "dependsOn": ["A-110"],
+    "dependsOn": [
+      "A-110"
+    ],
     "acceptance": "基线固定在 1.x 最后一版；破坏性变更使 CI 失败；豁免需 ADR 编号。",
     "artifact": "build.gradle + ci/compat/",
     "leafMin": 8,
@@ -183,7 +202,11 @@
     "month": "M3",
     "title": "契约文档与 Javadoc 样例",
     "size": "M",
-    "dependsOn": ["A-102", "A-103", "A-104"],
+    "dependsOn": [
+      "A-102",
+      "A-103",
+      "A-104"
+    ],
     "acceptance": "每个公开原语有用途、生命周期、线程模型、示例；文档站可构建；链接无死链。",
     "artifact": "docs/contracts/ + weaver-girl-api/javadoc/",
     "leafMin": 8,
@@ -199,7 +222,9 @@
     "month": "M3",
     "title": "open-iast 迁移 spike",
     "size": "L",
-    "dependsOn": ["A-108"],
+    "dependsOn": [
+      "A-108"
+    ],
     "acceptance": "在分支上用 api 2.0 编译 open-iast；列出阻塞点与桥接方案；至少 1 条 finding 链路跑通。",
     "artifact": "open-iast-java-agent 分支 + docs/migration-spike.md",
     "leafMin": 15,
@@ -215,7 +240,9 @@
     "month": "M4",
     "title": "删除 open-iast 重复模型",
     "size": "L",
-    "dependsOn": ["A-113"],
+    "dependsOn": [
+      "A-113"
+    ],
     "acceptance": "TaintPosition/Finding/Rule 等重复模型删除；open-iast 主分支编译；bench 不回归。",
     "artifact": "open-iast-java-agent PR",
     "leafMin": 15,
@@ -231,7 +258,9 @@
     "month": "M5",
     "title": "TCK 100% 与第二消费者编译",
     "size": "M",
-    "dependsOn": ["A-114"],
+    "dependsOn": [
+      "A-114"
+    ],
     "acceptance": "TCK ≥ 60 用例全绿；open-iast 与第二消费者同时通过；覆盖率报告归档。",
     "artifact": "weaver-girl-api-tck/report/",
     "leafMin": 8,
@@ -247,7 +276,9 @@
     "month": "M1",
     "title": "控制面协议 RFC",
     "size": "M",
-    "dependsOn": ["A-101"],
+    "dependsOn": [
+      "A-101"
+    ],
     "acceptance": "协议定义 pull 周期、版本、ETag、签名、离线语义、错误码；评审通过。",
     "artifact": "docs/adr/0002-control-plane-protocol.md",
     "leafMin": 8,
@@ -263,7 +294,9 @@
     "month": "M1",
     "title": "规则包格式与 JSON Schema",
     "size": "M",
-    "dependsOn": ["B-101"],
+    "dependsOn": [
+      "B-101"
+    ],
     "acceptance": "规则包含元数据、规则、签名、版本；JSON Schema 可校验；示例包可加载。",
     "artifact": "control-plane/schema/bundle.schema.json",
     "leafMin": 8,
@@ -279,7 +312,9 @@
     "month": "M2",
     "title": "签名与验签",
     "size": "M",
-    "dependsOn": ["B-102"],
+    "dependsOn": [
+      "B-102"
+    ],
     "acceptance": "Ed25519 签名；agent 拒绝未签名/签名错误包；密钥轮换有文档；负例测试齐全。",
     "artifact": "control-plane/security/signing/",
     "leafMin": 8,
@@ -295,7 +330,9 @@
     "month": "M2",
     "title": "agent 身份与注册",
     "size": "M",
-    "dependsOn": ["B-101"],
+    "dependsOn": [
+      "B-101"
+    ],
     "acceptance": "agent 用一次性 token 注册并获得身份；重复注册/过期 token 被拒；身份可吊销。",
     "artifact": "control-plane/identity/",
     "leafMin": 8,
@@ -311,7 +348,9 @@
     "month": "M3",
     "title": "mTLS 与证书轮换",
     "size": "L",
-    "dependsOn": ["B-104"],
+    "dependsOn": [
+      "B-104"
+    ],
     "acceptance": "agent/server 双向 TLS；证书自动轮换；吊销后 60 秒内断开；握手失败有诊断。",
     "artifact": "control-plane/transport/mtls/",
     "leafMin": 15,
@@ -327,7 +366,9 @@
     "month": "M2",
     "title": "参考 server 骨架",
     "size": "M",
-    "dependsOn": ["B-101"],
+    "dependsOn": [
+      "B-101"
+    ],
     "acceptance": "可独立启动；提供 health/version/bundle 三个端点；存储用可替换接口；无 SaaS 依赖。",
     "artifact": "control-plane/server/",
     "leafMin": 8,
@@ -343,7 +384,9 @@
     "month": "M3",
     "title": "配置分发与 ETag",
     "size": "M",
-    "dependsOn": ["B-106"],
+    "dependsOn": [
+      "B-106"
+    ],
     "acceptance": "agent 按 ETag 增量拉取；304 不重复传输；版本单调；乱序响应被丢弃。",
     "artifact": "control-plane/server/config/",
     "leafMin": 8,
@@ -359,7 +402,10 @@
     "month": "M4",
     "title": "规则包原子应用",
     "size": "L",
-    "dependsOn": ["B-102", "B-107"],
+    "dependsOn": [
+      "B-102",
+      "B-107"
+    ],
     "acceptance": "规则包要么全量生效要么保持旧版；应用失败回滚内存状态；有并发应用测试。",
     "artifact": "weaver-girl-core/src/main/java/.../control/",
     "leafMin": 15,
@@ -375,7 +421,9 @@
     "month": "M4",
     "title": "离线回退与 last-known-good",
     "size": "M",
-    "dependsOn": ["B-108"],
+    "dependsOn": [
+      "B-108"
+    ],
     "acceptance": "断网 24 小时仍使用 last-known-good；恢复后幂等同步；回退事件可观测。",
     "artifact": "control-plane/client/offline/",
     "leafMin": 8,
@@ -391,7 +439,9 @@
     "month": "M5",
     "title": "灰度与分批发布",
     "size": "L",
-    "dependsOn": ["B-108"],
+    "dependsOn": [
+      "B-108"
+    ],
     "acceptance": "按百分比/标签选择 agent；5%→100% 可暂停；失败率超阈值自动停止；状态机可查。",
     "artifact": "control-plane/rollout/",
     "leafMin": 15,
@@ -407,7 +457,9 @@
     "month": "M5",
     "title": "回滚与 kill switch",
     "size": "M",
-    "dependsOn": ["B-110"],
+    "dependsOn": [
+      "B-110"
+    ],
     "acceptance": "单命令回滚 < 60 秒；kill switch 立即停止规则执行；两者都有审计记录。",
     "artifact": "control-plane/rollout/rollback/",
     "leafMin": 8,
@@ -423,7 +475,9 @@
     "month": "M6",
     "title": "舰队清单与心跳",
     "size": "M",
-    "dependsOn": ["B-106"],
+    "dependsOn": [
+      "B-106"
+    ],
     "acceptance": "agent 每分钟心跳；清单含版本/配置/健康；离线 agent 5 分钟内标记；支持 1000 agent 压测。",
     "artifact": "control-plane/fleet/inventory/",
     "leafMin": 8,
@@ -439,7 +493,9 @@
     "month": "M6",
     "title": "健康聚合与漂移检测",
     "size": "M",
-    "dependsOn": ["B-112"],
+    "dependsOn": [
+      "B-112"
+    ],
     "acceptance": "按版本/配置聚合健康；期望状态与实际状态漂移可告警；提供 JSON 导出。",
     "artifact": "control-plane/fleet/health/",
     "leafMin": 8,
@@ -455,7 +511,10 @@
     "month": "M7",
     "title": "RBAC 与审计日志",
     "size": "L",
-    "dependsOn": ["B-105", "B-112"],
+    "dependsOn": [
+      "B-105",
+      "B-112"
+    ],
     "acceptance": "viewer/operator/admin 三角色；所有写操作审计；日志防篡改并可导出；越权返回 403。",
     "artifact": "control-plane/auth/ + audit/",
     "leafMin": 15,
@@ -471,7 +530,11 @@
     "month": "M9",
     "title": "console 集成与 100 agent 演示",
     "size": "L",
-    "dependsOn": ["B-110", "B-114", "H-104"],
+    "dependsOn": [
+      "B-110",
+      "B-114",
+      "H-104"
+    ],
     "acceptance": "open-iast-console 可发起灰度/回滚；100 agent 演示可重复；录屏与报告归档。",
     "artifact": "control-plane/demo/100-agents/",
     "leafMin": 15,
@@ -487,7 +550,9 @@
     "month": "M4",
     "title": "产品清单 schema",
     "size": "M",
-    "dependsOn": ["A-101"],
+    "dependsOn": [
+      "A-101"
+    ],
     "acceptance": "manifest 含 productId/version/capabilities/pointcuts/permissions；加载时校验；非法清单拒绝。",
     "artifact": "weaver-girl-api/src/main/java/.../product/ProductManifest.java",
     "leafMin": 8,
@@ -503,7 +568,9 @@
     "month": "M4",
     "title": "命名空间与 productId 传播",
     "size": "M",
-    "dependsOn": ["C-101"],
+    "dependsOn": [
+      "C-101"
+    ],
     "acceptance": "每个 advice 归属产品；线程上下文可查 productId；跨产品调用不串号。",
     "artifact": "weaver-girl-core/src/main/java/.../product/namespace/",
     "leafMin": 8,
@@ -519,7 +586,9 @@
     "month": "M4",
     "title": "拦截优先级模型",
     "size": "M",
-    "dependsOn": ["C-101"],
+    "dependsOn": [
+      "C-101"
+    ],
     "acceptance": "优先级为整数/命名档位；同优先级稳定排序；文档给出推荐区间。",
     "artifact": "weaver-girl-api/src/main/java/.../hook/Priority.java",
     "leafMin": 8,
@@ -535,7 +604,9 @@
     "month": "M5",
     "title": "冲突解决策略",
     "size": "L",
-    "dependsOn": ["C-103"],
+    "dependsOn": [
+      "C-103"
+    ],
     "acceptance": "支持 ALL/FIRST/VETO 三种策略；冲突可审计；策略变更不需要重启。",
     "artifact": "weaver-girl-core/src/main/java/.../hook/conflict/",
     "leafMin": 15,
@@ -551,7 +622,9 @@
     "month": "M5",
     "title": "有序 hook 链与 veto",
     "size": "L",
-    "dependsOn": ["C-104"],
+    "dependsOn": [
+      "C-104"
+    ],
     "acceptance": "链顺序确定；veto 可短路并返回原因；异常隔离；有 20 个冲突场景测试。",
     "artifact": "weaver-girl-core/src/main/java/.../hook/chain/",
     "leafMin": 15,
@@ -567,7 +640,9 @@
     "month": "M5",
     "title": "每产品配额模型",
     "size": "M",
-    "dependsOn": ["C-101"],
+    "dependsOn": [
+      "C-101"
+    ],
     "acceptance": "可配 advice 时间、事件速率、队列深度；默认值安全；超限策略可声明。",
     "artifact": "weaver-girl-api/src/main/java/.../product/Quota.java",
     "leafMin": 8,
@@ -583,7 +658,9 @@
     "month": "M6",
     "title": "配额执行与指标",
     "size": "L",
-    "dependsOn": ["C-106"],
+    "dependsOn": [
+      "C-106"
+    ],
     "acceptance": "限流/超时生效；每产品指标可查；超限不拖慢其他产品；有压测报告。",
     "artifact": "weaver-girl-core/src/main/java/.../product/quota/",
     "leafMin": 15,
@@ -599,7 +676,9 @@
     "month": "M6",
     "title": "熔断与降级",
     "size": "M",
-    "dependsOn": ["C-107"],
+    "dependsOn": [
+      "C-107"
+    ],
     "acceptance": "连续失败触发熔断；半开探测；降级为 no-op 并告警；恢复自动。",
     "artifact": "weaver-girl-core/src/main/java/.../product/breaker/",
     "leafMin": 8,
@@ -615,7 +694,9 @@
     "month": "M6",
     "title": "kill switch 与 drain",
     "size": "M",
-    "dependsOn": ["C-102"],
+    "dependsOn": [
+      "C-102"
+    ],
     "acceptance": "单产品立即停用；drain 等待在途事件 ≤ 5 秒；状态可观测；可重新启用。",
     "artifact": "weaver-girl-core/src/main/java/.../product/lifecycle/",
     "leafMin": 8,
@@ -631,7 +712,9 @@
     "month": "M7",
     "title": "卸载与回收验证",
     "size": "L",
-    "dependsOn": ["C-109"],
+    "dependsOn": [
+      "C-109"
+    ],
     "acceptance": "卸载后 classloader 可 GC；WeakReference 测试通过；线程/定时器全部清理；heap dump 无残留。",
     "artifact": "weaver-girl-core/src/test/java/.../unload/",
     "leafMin": 15,
@@ -647,7 +730,9 @@
     "month": "M7",
     "title": "切点声明权限模型",
     "size": "L",
-    "dependsOn": ["C-101"],
+    "dependsOn": [
+      "C-101"
+    ],
     "acceptance": "产品只能注册 manifest 声明的切点；越权注册拒绝并审计；策略可收紧。",
     "artifact": "weaver-girl-core/src/main/java/.../product/permission/",
     "leafMin": 15,
@@ -663,7 +748,9 @@
     "month": "M7",
     "title": "禁止包/类策略",
     "size": "M",
-    "dependsOn": ["C-111"],
+    "dependsOn": [
+      "C-111"
+    ],
     "acceptance": "可按包/类/注解拒绝织入；JDK 核心类默认保护；策略有测试与文档。",
     "artifact": "weaver-girl-core/src/main/java/.../product/permission/DenyList.java",
     "leafMin": 8,
@@ -679,7 +766,9 @@
     "month": "M8",
     "title": "类加载泄漏审计",
     "size": "L",
-    "dependsOn": ["C-110"],
+    "dependsOn": [
+      "C-110"
+    ],
     "acceptance": "审计脚本能发现残留引用；已知泄漏全部修复或有 ADR；CI 定期跑。",
     "artifact": "weaver-girl-core/src/test/java/.../leak/ + docs/leak-audit.md",
     "leafMin": 15,
@@ -695,7 +784,9 @@
     "month": "M8",
     "title": "多产品 isolation-goat",
     "size": "L",
-    "dependsOn": ["C-113"],
+    "dependsOn": [
+      "C-113"
+    ],
     "acceptance": "新增 ≥ 20 个双产品场景；覆盖冲突/配额/卸载/越权；全部可复跑。",
     "artifact": "weaver-girl-isolation-goat/scenarios/multi-product/",
     "leafMin": 15,
@@ -711,7 +802,11 @@
     "month": "M9",
     "title": "双产品演示与冲突报告",
     "size": "L",
-    "dependsOn": ["C-105", "C-108", "C-114"],
+    "dependsOn": [
+      "C-105",
+      "C-108",
+      "C-114"
+    ],
     "acceptance": "两个产品同 JVM 运行 72 小时；冲突按策略解决；报告含指标与日志。",
     "artifact": "demo/two-products/",
     "leafMin": 15,
@@ -743,7 +838,9 @@
     "month": "M2",
     "title": "分级定义与评审 rubric",
     "size": "S",
-    "dependsOn": ["D-101"],
+    "dependsOn": [
+      "D-101"
+    ],
     "acceptance": "verified/community/experimental 的准入、证据、维护承诺写清楚；评审表可执行。",
     "artifact": "docs/plugin-tiers.md",
     "leafMin": 4,
@@ -759,7 +856,9 @@
     "month": "M3",
     "title": "Harness 2.0 默认真实织入",
     "size": "L",
-    "dependsOn": ["D-101"],
+    "dependsOn": [
+      "D-101"
+    ],
     "acceptance": "PluginTestHarness.weave() 成为默认；内置插件测试真实织入；旧 API 兼容。",
     "artifact": "weaver-girl-testkit/src/main/java/.../PluginTestHarness.java",
     "leafMin": 15,
@@ -775,7 +874,9 @@
     "month": "M4",
     "title": "插件专属 counter API",
     "size": "M",
-    "dependsOn": ["D-103"],
+    "dependsOn": [
+      "D-103"
+    ],
     "acceptance": "插件可声明 counter；测试可断言命中次数；与 metrics 导出统一。",
     "artifact": "weaver-girl-testkit/src/main/java/.../counter/",
     "leafMin": 8,
@@ -791,7 +892,9 @@
     "month": "M5",
     "title": "TOP 10 smoke 应用",
     "size": "L",
-    "dependsOn": ["D-104"],
+    "dependsOn": [
+      "D-104"
+    ],
     "acceptance": "10 个框架各一个最小应用；启动后断言 counter；CI 可跑；失败可定位。",
     "artifact": "smoke/top10/",
     "leafMin": 15,
@@ -807,7 +910,9 @@
     "month": "M4",
     "title": "结构断言助手",
     "size": "M",
-    "dependsOn": ["D-103"],
+    "dependsOn": [
+      "D-103"
+    ],
     "acceptance": "断言类中存在 advice 调用/字段；支持 ASM 检查；失败输出差异。",
     "artifact": "weaver-girl-testkit/src/main/java/.../structural/",
     "leafMin": 8,
@@ -823,7 +928,9 @@
     "month": "M6",
     "title": "TOP 20 矩阵",
     "size": "L",
-    "dependsOn": ["D-105"],
+    "dependsOn": [
+      "D-105"
+    ],
     "acceptance": "20 个插件进入 nightly；每个有 counter 断言与版本范围；报告自动生成。",
     "artifact": "smoke/top20/",
     "leafMin": 15,
@@ -839,7 +946,9 @@
     "month": "M7",
     "title": "TOP 30 矩阵",
     "size": "XL",
-    "dependsOn": ["D-107"],
+    "dependsOn": [
+      "D-107"
+    ],
     "acceptance": "30 个 verified 插件全绿；覆盖 HTTP/RPC/DB/MQ/调度；失败隔离；文档列出证据。",
     "artifact": "smoke/top30/",
     "leafMin": 25,
@@ -855,7 +964,9 @@
     "month": "M7",
     "title": "JDK 8/11/17/21 CI",
     "size": "L",
-    "dependsOn": ["D-103"],
+    "dependsOn": [
+      "D-103"
+    ],
     "acceptance": "四版本矩阵 nightly；每版本跑核心 smoke；差异可定位；缓存优化到 20 分钟内。",
     "artifact": ".github/workflows/jdk-matrix.yml",
     "leafMin": 15,
@@ -871,7 +982,9 @@
     "month": "M8",
     "title": "框架版本网格",
     "size": "XL",
-    "dependsOn": ["D-109"],
+    "dependsOn": [
+      "D-109"
+    ],
     "acceptance": "TOP 30 每个至少 2 个主版本；Spring Boot 2/3 双跑；失败矩阵可视化。",
     "artifact": "smoke/version-grid/",
     "leafMin": 25,
@@ -887,7 +1000,10 @@
     "month": "M7",
     "title": "兼容矩阵生成器",
     "size": "L",
-    "dependsOn": ["D-107", "D-109"],
+    "dependsOn": [
+      "D-107",
+      "D-109"
+    ],
     "acceptance": "从测试报告生成 compatibility-matrix.md；列插件/JDK/框架版本/证据；可 diff。",
     "artifact": "scripts/compat-matrix/",
     "leafMin": 15,
@@ -903,7 +1019,9 @@
     "month": "M8",
     "title": "漂移检测与告警",
     "size": "M",
-    "dependsOn": ["D-111"],
+    "dependsOn": [
+      "D-111"
+    ],
     "acceptance": "上游新版本发布后 24 小时内跑冒烟；漂移开 issue；有静默失效检测。",
     "artifact": ".github/workflows/drift.yml",
     "leafMin": 8,
@@ -919,7 +1037,10 @@
     "month": "M8",
     "title": "字节码 verifier 集成",
     "size": "L",
-    "dependsOn": ["D-106", "E-114"],
+    "dependsOn": [
+      "D-106",
+      "E-114"
+    ],
     "acceptance": "织入后类通过 verifier；失败给出类/方法/规则；CI 默认开启。",
     "artifact": "weaver-girl-weave/src/main/java/.../verify/",
     "leafMin": 15,
@@ -935,7 +1056,9 @@
     "month": "M8",
     "title": "testedVersions 回填 126",
     "size": "XL",
-    "dependsOn": ["D-101"],
+    "dependsOn": [
+      "D-101"
+    ],
     "acceptance": "126 个插件全部有 testedVersions 与 tier；无证据的标 experimental；脚本可校验。",
     "artifact": "plugin metadata backfill",
     "leafMin": 25,
@@ -951,7 +1074,10 @@
     "month": "M9",
     "title": "插件 SDK 与模板升级",
     "size": "L",
-    "dependsOn": ["D-103", "A-115"],
+    "dependsOn": [
+      "D-103",
+      "A-115"
+    ],
     "acceptance": "模板用 api 2.0 与已发布坐标；SDK 含测试脚手架；新插件可一键接入 CI。",
     "artifact": "weaver-girl-plugin-template v2",
     "leafMin": 15,
@@ -983,7 +1109,9 @@
     "month": "M2",
     "title": "根因分析与 ADR",
     "size": "L",
-    "dependsOn": ["E-101"],
+    "dependsOn": [
+      "E-101"
+    ],
     "acceptance": "定位到织入形态/字节码模式；给出 JDK 行为解释；ADR 含规避与修复方案。",
     "artifact": "docs/adr/0003-jit-segv.md",
     "leafMin": 15,
@@ -999,7 +1127,9 @@
     "month": "M3",
     "title": "修复与 JDK 矩阵验证",
     "size": "XL",
-    "dependsOn": ["E-102"],
+    "dependsOn": [
+      "E-102"
+    ],
     "acceptance": "4 个 JDK 上复现脚本不再崩溃；72 小时 soak 通过；修复不改变语义。",
     "artifact": "weaver-girl-weave/src/main/java/.../",
     "leafMin": 25,
@@ -1015,7 +1145,9 @@
     "month": "M4",
     "title": "CI 复现探针",
     "size": "M",
-    "dependsOn": ["E-103"],
+    "dependsOn": [
+      "E-103"
+    ],
     "acceptance": "每次 PR 跑最小探针；失败自动归档 hs_err；夜间跑扩展矩阵。",
     "artifact": "ci/jit-probe/",
     "leafMin": 8,
@@ -1031,7 +1163,9 @@
     "month": "M4",
     "title": "hot-add 重织设计",
     "size": "L",
-    "dependsOn": ["E-103"],
+    "dependsOn": [
+      "E-103"
+    ],
     "acceptance": "设计覆盖依赖顺序、失败回滚、类版本冲突；评审通过；有风险清单。",
     "artifact": "docs/adr/0004-hot-add-retransform.md",
     "leafMin": 15,
@@ -1047,7 +1181,9 @@
     "month": "M5",
     "title": "hot-add 实现",
     "size": "XL",
-    "dependsOn": ["E-105"],
+    "dependsOn": [
+      "E-105"
+    ],
     "acceptance": "运行期加 jar 能重织已加载类；失败不破坏旧版本；有并发安全测试。",
     "artifact": "weaver-girl-core/src/main/java/.../hotadd/",
     "leafMin": 25,
@@ -1063,7 +1199,9 @@
     "month": "M6",
     "title": "hot-add 测试与回滚",
     "size": "L",
-    "dependsOn": ["E-106"],
+    "dependsOn": [
+      "E-106"
+    ],
     "acceptance": "Spring/Dubbo/Netty 三类框架验证；回滚 < 30 秒；失败有诊断。",
     "artifact": "tests/hot-add/",
     "leafMin": 15,
@@ -1079,7 +1217,9 @@
     "month": "M2",
     "title": "构造器 throwable/exit 完整性",
     "size": "M",
-    "dependsOn": ["E-101"],
+    "dependsOn": [
+      "E-101"
+    ],
     "acceptance": "构造器异常路径有 exit advice；不重复回调；测试覆盖 before/after/throw。",
     "artifact": "weaver-girl-weave/src/main/java/.../constructor/",
     "leafMin": 8,
@@ -1095,7 +1235,9 @@
     "month": "M3",
     "title": "线程手递覆盖矩阵",
     "size": "M",
-    "dependsOn": ["E-108"],
+    "dependsOn": [
+      "E-108"
+    ],
     "acceptance": "列出 new Thread/parallelStream/invokeAll/CompletableFuture/Executor 的现状；每项有测试。",
     "artifact": "docs/thread-handoff-matrix.md",
     "leafMin": 8,
@@ -1111,7 +1253,9 @@
     "month": "M5",
     "title": "线程手递修复",
     "size": "M",
-    "dependsOn": ["E-109"],
+    "dependsOn": [
+      "E-109"
+    ],
     "acceptance": "矩阵中高优先级缺口修复；污点跨线程不丢；有回归测试。",
     "artifact": "weaver-girl-core/src/main/java/.../context/",
     "leafMin": 8,
@@ -1127,7 +1271,9 @@
     "month": "M4",
     "title": "JMH 开销套件",
     "size": "L",
-    "dependsOn": ["A-115"],
+    "dependsOn": [
+      "A-115"
+    ],
     "acceptance": "覆盖无 advice/单 advice/多产品/污点路径；基线可重复；结果入库。",
     "artifact": "bench/jmh/",
     "leafMin": 15,
@@ -1143,7 +1289,9 @@
     "month": "M6",
     "title": "性能预算进 CI",
     "size": "M",
-    "dependsOn": ["E-111"],
+    "dependsOn": [
+      "E-111"
+    ],
     "acceptance": "p99 开销 > 2% 或回归 > 10% 使 CI 失败；报告含火焰图。",
     "artifact": "ci/perf-budget/",
     "leafMin": 8,
@@ -1159,7 +1307,9 @@
     "month": "M8",
     "title": "Metaspace/泄漏预算",
     "size": "L",
-    "dependsOn": ["E-112"],
+    "dependsOn": [
+      "E-112"
+    ],
     "acceptance": "长跑 metaspace 增长 < 5%；泄漏检测进 nightly；超预算告警。",
     "artifact": "ci/memory-budget/",
     "leafMin": 15,
@@ -1175,7 +1325,9 @@
     "month": "M8",
     "title": "模糊测试与 verifier",
     "size": "L",
-    "dependsOn": ["E-103"],
+    "dependsOn": [
+      "E-103"
+    ],
     "acceptance": "≥ 10k 畸形类/字节码语料；0 崩溃；verifier 集成到 CI。",
     "artifact": "fuzz/ + ci/fuzz/",
     "leafMin": 15,
@@ -1191,7 +1343,9 @@
     "month": "M4",
     "title": "Central 坐标与命名空间",
     "size": "M",
-    "dependsOn": ["A-115"],
+    "dependsOn": [
+      "A-115"
+    ],
     "acceptance": "groupId/artifactId 稳定；无 SNAPSHOT；BOM 可导入；坐标写进文档。",
     "artifact": "build.gradle publishing",
     "leafMin": 8,
@@ -1207,7 +1361,9 @@
     "month": "M5",
     "title": "签名与 sources/javadoc",
     "size": "M",
-    "dependsOn": ["F-101"],
+    "dependsOn": [
+      "F-101"
+    ],
     "acceptance": "GPG 签名通过 Central 校验；sources/javadoc 全量；校验和公开。",
     "artifact": "publishing/signing/",
     "leafMin": 8,
@@ -1223,7 +1379,9 @@
     "month": "M5",
     "title": "BOM 与依赖管理",
     "size": "S",
-    "dependsOn": ["F-101"],
+    "dependsOn": [
+      "F-101"
+    ],
     "acceptance": "BOM 锁定全部公开模块；第三方只需 import BOM；版本冲突测试通过。",
     "artifact": "weaver-girl-bom/",
     "leafMin": 4,
@@ -1239,7 +1397,10 @@
     "month": "M6",
     "title": "Central 发布自动化",
     "size": "L",
-    "dependsOn": ["F-102", "F-103"],
+    "dependsOn": [
+      "F-102",
+      "F-103"
+    ],
     "acceptance": "tag 触发发布；失败可重试；发布前置质量门禁；release note 自动生成。",
     "artifact": ".github/workflows/release.yml",
     "leafMin": 15,
@@ -1255,7 +1416,9 @@
     "month": "M5",
     "title": "SBOM（CycloneDX）",
     "size": "M",
-    "dependsOn": ["F-101"],
+    "dependsOn": [
+      "F-101"
+    ],
     "acceptance": "每个 release 附 SBOM；含传递依赖；格式通过校验。",
     "artifact": "dist/sbom/",
     "leafMin": 8,
@@ -1271,7 +1434,9 @@
     "month": "M6",
     "title": "SLSA provenance",
     "size": "M",
-    "dependsOn": ["F-105"],
+    "dependsOn": [
+      "F-105"
+    ],
     "acceptance": "构建产出 provenance；可用 slsa-verifier 校验；文档说明验证步骤。",
     "artifact": ".github/workflows/provenance.yml",
     "leafMin": 8,
@@ -1287,7 +1452,9 @@
     "month": "M7",
     "title": "可复现构建",
     "size": "M",
-    "dependsOn": ["F-106"],
+    "dependsOn": [
+      "F-106"
+    ],
     "acceptance": "两次构建字节一致；差异有工具定位；CI 定期校验。",
     "artifact": "ci/reproducible/",
     "leafMin": 8,
@@ -1303,7 +1470,9 @@
     "month": "M6",
     "title": "容器加固",
     "size": "M",
-    "dependsOn": ["F-101"],
+    "dependsOn": [
+      "F-101"
+    ],
     "acceptance": "非 root、只读文件系统、最小镜像；漏洞扫描无 high；健康检查可用。",
     "artifact": "docker/Dockerfile",
     "leafMin": 8,
@@ -1319,7 +1488,9 @@
     "month": "M7",
     "title": "Helm 加固",
     "size": "M",
-    "dependsOn": ["F-108"],
+    "dependsOn": [
+      "F-108"
+    ],
     "acceptance": "values 有安全默认；NetworkPolicy/RBAC/资源限额齐全；kube-linter 通过。",
     "artifact": "helm/weaver-girl/",
     "leafMin": 8,
@@ -1335,7 +1506,9 @@
     "month": "M8",
     "title": "air-gap 安装包",
     "size": "L",
-    "dependsOn": ["F-109"],
+    "dependsOn": [
+      "F-109"
+    ],
     "acceptance": "离线包含全部依赖与校验和；无外网完成安装/升级/回滚；文档可执行。",
     "artifact": "dist/airgap/",
     "leafMin": 15,
@@ -1351,7 +1524,9 @@
     "month": "M7",
     "title": "端点 TLS/mTLS",
     "size": "L",
-    "dependsOn": ["B-105"],
+    "dependsOn": [
+      "B-105"
+    ],
     "acceptance": "默认启用 TLS；可配 mTLS；证书热加载；弱套件禁用。",
     "artifact": "weaver-girl-core/src/main/java/.../http/tls/",
     "leafMin": 15,
@@ -1367,7 +1542,9 @@
     "month": "M8",
     "title": "端点 RBAC",
     "size": "M",
-    "dependsOn": ["F-111"],
+    "dependsOn": [
+      "F-111"
+    ],
     "acceptance": "管理端点按角色授权；只读/运维分离；审计写操作。",
     "artifact": "weaver-girl-core/src/main/java/.../http/auth/",
     "leafMin": 8,
@@ -1383,7 +1560,9 @@
     "month": "M8",
     "title": "OTel semconv 对齐",
     "size": "L",
-    "dependsOn": ["B-113"],
+    "dependsOn": [
+      "B-113"
+    ],
     "acceptance": "span/metric 命名对齐 semconv；保留兼容开关；差异表公开。",
     "artifact": "weaver-girl-core/src/main/java/.../otel/",
     "leafMin": 15,
@@ -1399,7 +1578,10 @@
     "month": "M9",
     "title": "升级/回滚工具",
     "size": "L",
-    "dependsOn": ["F-104", "F-110"],
+    "dependsOn": [
+      "F-104",
+      "F-110"
+    ],
     "acceptance": "一条命令升级/回滚；预检与后检；失败自动回滚；日志可审计。",
     "artifact": "cli/upgrade/",
     "leafMin": 15,
@@ -1415,7 +1597,9 @@
     "month": "M6",
     "title": "示例：IAST",
     "size": "L",
-    "dependsOn": ["A-115"],
+    "dependsOn": [
+      "A-115"
+    ],
     "acceptance": "最小 IAST 示例可跑；含源/汇/规则/finding；README 5 分钟启动。",
     "artifact": "examples/iast/",
     "leafMin": 15,
@@ -1431,7 +1615,9 @@
     "month": "M7",
     "title": "示例：RASP",
     "size": "L",
-    "dependsOn": ["G-101"],
+    "dependsOn": [
+      "G-101"
+    ],
     "acceptance": "RASP 示例演示阻断/放行；策略可配；有测试与 README。",
     "artifact": "examples/rasp/",
     "leafMin": 15,
@@ -1447,7 +1633,9 @@
     "month": "M8",
     "title": "示例：审计/韧性",
     "size": "M",
-    "dependsOn": ["G-102"],
+    "dependsOn": [
+      "G-102"
+    ],
     "acceptance": "审计或韧性场景可跑；展示非安全类产品复用同一底座；有 README。",
     "artifact": "examples/audit-resilience/",
     "leafMin": 8,
@@ -1463,7 +1651,9 @@
     "month": "M7",
     "title": "插件目录 schema",
     "size": "M",
-    "dependsOn": ["D-101"],
+    "dependsOn": [
+      "D-101"
+    ],
     "acceptance": "目录含插件/版本/tier/框架/证据链接；可从 metadata 生成；schema 稳定。",
     "artifact": "directory/schema/",
     "leafMin": 8,
@@ -1479,7 +1669,9 @@
     "month": "M9",
     "title": "目录 UI/API",
     "size": "L",
-    "dependsOn": ["G-104"],
+    "dependsOn": [
+      "G-104"
+    ],
     "acceptance": "可按框架/版本/tier 筛选；30 个 verified 可查；搜索 < 200ms；移动端可用。",
     "artifact": "directory/web/",
     "leafMin": 15,
@@ -1495,7 +1687,9 @@
     "month": "M7",
     "title": "插件模板 2.0",
     "size": "M",
-    "dependsOn": ["D-115"],
+    "dependsOn": [
+      "D-115"
+    ],
     "acceptance": "模板用已发布坐标与 api 2.0；含 CI、测试、发布脚本；30 分钟内可跑。",
     "artifact": "weaver-girl-plugin-template",
     "leafMin": 8,
@@ -1511,7 +1705,9 @@
     "month": "M8",
     "title": "Quick start 文档",
     "size": "M",
-    "dependsOn": ["G-106"],
+    "dependsOn": [
+      "G-106"
+    ],
     "acceptance": "从零到第一个插件 ≤ 30 分钟；命令可复制；有故障排查；CI 校验代码块。",
     "artifact": "docs/quick-start.md",
     "leafMin": 8,
@@ -1527,7 +1723,9 @@
     "month": "M9",
     "title": "Cookbook 与 API reference",
     "size": "L",
-    "dependsOn": ["G-107"],
+    "dependsOn": [
+      "G-107"
+    ],
     "acceptance": "覆盖 10 个常见任务；API reference 自动生成；示例可编译。",
     "artifact": "docs/cookbook/ + api/",
     "leafMin": 15,
@@ -1543,7 +1741,9 @@
     "month": "M9",
     "title": "RFC 与贡献流程",
     "size": "M",
-    "dependsOn": ["G-108"],
+    "dependsOn": [
+      "G-108"
+    ],
     "acceptance": "RFC 模板、决策记录、贡献指南、行为准则上线；至少 1 个外部 RFC 走通。",
     "artifact": "CONTRIBUTING.md + rfcs/",
     "leafMin": 8,
@@ -1559,7 +1759,9 @@
     "month": "M10",
     "title": "Spring Boot starter",
     "size": "M",
-    "dependsOn": ["G-107"],
+    "dependsOn": [
+      "G-107"
+    ],
     "acceptance": "starter 自动装配 agent/插件；配置项有元数据；示例工程可跑。",
     "artifact": "weaver-girl-spring-boot-starter/",
     "leafMin": 8,
@@ -1575,7 +1777,9 @@
     "month": "M10",
     "title": "安装器 CLI",
     "size": "M",
-    "dependsOn": ["F-104"],
+    "dependsOn": [
+      "F-104"
+    ],
     "acceptance": "install/upgrade/doctor 三个命令；支持离线包；错误信息可操作。",
     "artifact": "cli/installer/",
     "leafMin": 8,
@@ -1591,7 +1795,10 @@
     "month": "M11",
     "title": "官网与叙事刷新",
     "size": "M",
-    "dependsOn": ["G-105", "G-108"],
+    "dependsOn": [
+      "G-105",
+      "G-108"
+    ],
     "acceptance": "官网讲清底座/产品边界；目录与文档入口可用；案例页上线。",
     "artifact": "weaver-girl-website",
     "leafMin": 8,
@@ -1607,7 +1814,9 @@
     "month": "M3",
     "title": "open-iast 兼容分支",
     "size": "M",
-    "dependsOn": ["A-108"],
+    "dependsOn": [
+      "A-108"
+    ],
     "acceptance": "分支能同时编译旧 api 与新 api；桥接层有测试；不阻塞主线。",
     "artifact": "open-iast-java-agent branch",
     "leafMin": 8,
@@ -1623,7 +1832,10 @@
     "month": "M4",
     "title": "迁移 finding/rule",
     "size": "L",
-    "dependsOn": ["A-114", "H-101"],
+    "dependsOn": [
+      "A-114",
+      "H-101"
+    ],
     "acceptance": "open-iast 使用底座 Finding/RuleDescriptor；重复类删除；bench 通过。",
     "artifact": "open-iast-java-agent PR",
     "leafMin": 15,
@@ -1639,7 +1851,10 @@
     "month": "M5",
     "title": "迁移 taint position/tag",
     "size": "M",
-    "dependsOn": ["A-115", "H-102"],
+    "dependsOn": [
+      "A-115",
+      "H-102"
+    ],
     "acceptance": "TaintPosition/TaintTag 用底座实现；路径展示不回归；有对照测试。",
     "artifact": "open-iast-java-agent PR",
     "leafMin": 8,
@@ -1655,7 +1870,10 @@
     "month": "M7",
     "title": "控制面客户端集成",
     "size": "L",
-    "dependsOn": ["B-107", "H-102"],
+    "dependsOn": [
+      "B-107",
+      "H-102"
+    ],
     "acceptance": "open-iast 可从控制面拉规则包；离线回退；灰度可演示。",
     "artifact": "open-iast-java-agent control-plane/",
     "leafMin": 15,
@@ -1671,7 +1889,9 @@
     "month": "M5",
     "title": "第二产品 RFC",
     "size": "M",
-    "dependsOn": ["A-115"],
+    "dependsOn": [
+      "A-115"
+    ],
     "acceptance": "选定 RASP/韧性方向；只依赖公开 API；列出需要的新原语；评审通过。",
     "artifact": "docs/rfc/0001-second-product.md",
     "leafMin": 8,
@@ -1687,7 +1907,10 @@
     "month": "M7",
     "title": "第二产品 MVP",
     "size": "XL",
-    "dependsOn": ["H-105", "C-101"],
+    "dependsOn": [
+      "H-105",
+      "C-101"
+    ],
     "acceptance": "核心场景可跑；无 internal API；有示例与测试；性能可接受。",
     "artifact": "second-product/",
     "leafMin": 25,
@@ -1703,7 +1926,9 @@
     "month": "M8",
     "title": "第二产品加固",
     "size": "L",
-    "dependsOn": ["H-106"],
+    "dependsOn": [
+      "H-106"
+    ],
     "acceptance": "配额/熔断/卸载适配；72 小时稳定性；文档齐全。",
     "artifact": "second-product/hardening/",
     "leafMin": 15,
@@ -1719,7 +1944,10 @@
     "month": "M10",
     "title": "双产品同 JVM 场景",
     "size": "L",
-    "dependsOn": ["H-107", "C-115"],
+    "dependsOn": [
+      "H-107",
+      "C-115"
+    ],
     "acceptance": "两个产品同时织入；冲突按策略；72 小时无串扰；有监控面板。",
     "artifact": "demo/two-products/",
     "leafMin": 15,
@@ -1735,7 +1963,9 @@
     "month": "M10",
     "title": "bench 套件全量",
     "size": "L",
-    "dependsOn": ["H-108"],
+    "dependsOn": [
+      "H-108"
+    ],
     "acceptance": "taint-bench 2,812 例、idor-bench 与 isolation-goat 全绿；报告归档。",
     "artifact": "bench/reports/",
     "leafMin": 15,
@@ -1751,7 +1981,9 @@
     "month": "M9",
     "title": "舰队演示",
     "size": "M",
-    "dependsOn": ["B-115"],
+    "dependsOn": [
+      "B-115"
+    ],
     "acceptance": "100 agent + 2 产品；灰度/回滚/审计端到端；录屏与报告。",
     "artifact": "demo/fleet/",
     "leafMin": 8,
@@ -1767,7 +1999,10 @@
     "month": "M11",
     "title": "案例与迁移指南",
     "size": "M",
-    "dependsOn": ["H-109", "H-110"],
+    "dependsOn": [
+      "H-109",
+      "H-110"
+    ],
     "acceptance": "公开案例含架构/指标/踩坑；迁移指南可执行；有第三方引用。",
     "artifact": "docs/case-studies/",
     "leafMin": 8,
@@ -1783,11 +2018,341 @@
     "month": "M12",
     "title": "2.0 GA checklist",
     "size": "M",
-    "dependsOn": ["H-111"],
+    "dependsOn": [
+      "H-111"
+    ],
     "acceptance": "全部 G4 条件可勾选；release note/升级路径/回滚演练完成；下一年计划产出。",
     "artifact": "docs/release/2.0-ga.md",
     "leafMin": 8,
     "leafMax": 12,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "A-116",
+    "ws": "contract",
+    "epic": "A-E5",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "2.0 弃用清理与 API 终审",
+    "size": "M",
+    "dependsOn": [
+      "A-114",
+      "A-115"
+    ],
+    "acceptance": "所有 @Deprecated 项有替代路径或移除记录；japicmp 终审无意外破坏；API 清单与 2.0 范围一致。",
+    "artifact": "docs/api/2.0-final-audit.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "A-117",
+    "ws": "contract",
+    "epic": "A-E5",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "契约冻结与 2.0 兼容承诺",
+    "size": "S",
+    "dependsOn": [
+      "A-116"
+    ],
+    "acceptance": "stable 原语冻结；兼容承诺与弃用周期写入 ADR；TCK 覆盖冻结接口并通过。",
+    "artifact": "docs/adr/0012-2.0-compatibility.md",
+    "leafMin": 6,
+    "leafMax": 9,
+    "tokenM": 20,
+    "status": "planned"
+  },
+  {
+    "id": "B-116",
+    "ws": "control",
+    "epic": "B-E6",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "控制面 2.0 升级与兼容路径",
+    "size": "M",
+    "dependsOn": [
+      "B-115"
+    ],
+    "acceptance": "1.x 控制面可滚动升级到 2.0；旧 agent 在灰度期可回退；升级手册含已知限制。",
+    "artifact": "control-plane/upgrade-2.0.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "B-117",
+    "ws": "control",
+    "epic": "B-E6",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "控制面运维手册与 SLA 演练",
+    "size": "S",
+    "dependsOn": [
+      "B-116"
+    ],
+    "acceptance": "运维手册覆盖部署、备份、故障注入与回滚；SLA 演练记录有指标基线。",
+    "artifact": "content/control-plane/runbook.md",
+    "leafMin": 6,
+    "leafMax": 9,
+    "tokenM": 20,
+    "status": "planned"
+  },
+  {
+    "id": "C-116",
+    "ws": "isolation",
+    "epic": "C-E6",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "三产品同 JVM 压测与隔离回归",
+    "size": "L",
+    "dependsOn": [
+      "C-115"
+    ],
+    "acceptance": "三产品同 JVM 连续运行 72 小时无串扰；卸载后无类引用泄漏；隔离 bench 全量通过。",
+    "artifact": "isolation-goat/reports/three-product.md",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "C-117",
+    "ws": "isolation",
+    "epic": "C-E6",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "隔离残余风险收尾",
+    "size": "S",
+    "dependsOn": [
+      "C-116"
+    ],
+    "acceptance": "残余风险逐条有接受理由与监控项；未关闭项进入 2.1 待办并从 GA 阻断项移除。",
+    "artifact": "docs/security/isolation-residual.md",
+    "leafMin": 6,
+    "leafMax": 9,
+    "tokenM": 20,
+    "status": "planned"
+  },
+  {
+    "id": "D-116",
+    "ws": "coverage",
+    "epic": "D-E5",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "30 个 verified 插件复审",
+    "size": "L",
+    "dependsOn": [
+      "D-115"
+    ],
+    "acceptance": "30 个 verified 插件逐一复跑断言与兼容矩阵；失效项降级并给出原因。",
+    "artifact": "docs/plugins/verified-30-review.md",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "D-117",
+    "ws": "coverage",
+    "epic": "D-E5",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "插件兼容矩阵冻结",
+    "size": "M",
+    "dependsOn": [
+      "D-116"
+    ],
+    "acceptance": "2.0 兼容矩阵冻结并发布；每级插件的版本上限与降级策略有机器可读字段。",
+    "artifact": "compatibility/matrix-2.0.json",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "E-115",
+    "ws": "stability",
+    "epic": "E-E4",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "2.0 性能与内存回归报告",
+    "size": "M",
+    "dependsOn": [
+      "E-112"
+    ],
+    "acceptance": "启动、吞吐、P99 与堆占用对比 1.x 有报告；超预算项有结论或豁免记录。",
+    "artifact": "docs/perf/2.0-regression.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "E-116",
+    "ws": "stability",
+    "epic": "E-E5",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "72 小时长稳 soak",
+    "size": "L",
+    "dependsOn": [
+      "E-114"
+    ],
+    "acceptance": "双产品同 JVM 72 小时 soak 无崩溃、无持续增长；指标与火焰图归档为证据。",
+    "artifact": "evidence/soak/72h.md",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "E-117",
+    "ws": "stability",
+    "epic": "E-E5",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "已知稳定性问题清零",
+    "size": "M",
+    "dependsOn": [
+      "E-115",
+      "E-116"
+    ],
+    "acceptance": "阻塞 GA 的稳定性问题全部关闭；其余问题有版本归属与规避方案。",
+    "artifact": "docs/stability/known-issues-2.0.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "F-115",
+    "ws": "delivery",
+    "epic": "F-E1",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "2.0-rc 发布演练与回滚",
+    "size": "M",
+    "dependsOn": [
+      "F-114"
+    ],
+    "acceptance": "从 tag 到 Central 的 rc 发布会完整演练；回滚在 30 分钟内完成并留证据。",
+    "artifact": "release/2.0-rc-drill.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "F-116",
+    "ws": "delivery",
+    "epic": "F-E1",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "2.0 GA 发布与供应链终审",
+    "size": "L",
+    "dependsOn": [
+      "F-115"
+    ],
+    "acceptance": "GA 产物全部签名并附 SBOM/provenance；发布清单逐项勾选；供应链审计无高危项。",
+    "artifact": "release/2.0-ga.md",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "G-113",
+    "ws": "ecosystem",
+    "epic": "G-E3",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "模板 2.0 与插件目录发布",
+    "size": "L",
+    "dependsOn": [
+      "G-108"
+    ],
+    "acceptance": "模板 2.0 可从空目录跑通；目录索引全部插件并标注分级；发布公告与迁移提示上线。",
+    "artifact": "weaver-girl-template-2.0",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "G-114",
+    "ws": "ecosystem",
+    "epic": "G-E4",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "文档冻结与 2.0 教程",
+    "size": "M",
+    "dependsOn": [
+      "G-112",
+      "G-113"
+    ],
+    "acceptance": "2.0 文档冻结并版本化；三篇教程在干净环境按步骤可复现；断链检查为零。",
+    "artifact": "weaver-girl-docs/2.0/",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "H-113",
+    "ws": "reference",
+    "epic": "H-E1",
+    "quarter": "Q4",
+    "month": "M10",
+    "title": "open-iast 1.x → 2.0 迁移演练",
+    "size": "L",
+    "dependsOn": [
+      "H-102",
+      "A-114"
+    ],
+    "acceptance": "在独立分支完成迁移演练；bench 通过率不低于 95%；迁移步骤与坑点写成指南。",
+    "artifact": "evidence/migration/open-iast-2.0.md",
+    "leafMin": 15,
+    "leafMax": 20,
+    "tokenM": 70,
+    "status": "planned"
+  },
+  {
+    "id": "H-114",
+    "ws": "reference",
+    "epic": "H-E4",
+    "quarter": "Q4",
+    "month": "M11",
+    "title": "双产品生产画像压测",
+    "size": "M",
+    "dependsOn": [
+      "H-108"
+    ],
+    "acceptance": "按生产画像的流量与规则量压测双产品；资源占用与降级行为有数据支撑。",
+    "artifact": "evidence/reference/dual-product-load.md",
+    "leafMin": 9,
+    "leafMax": 13,
+    "tokenM": 40,
+    "status": "planned"
+  },
+  {
+    "id": "H-115",
+    "ws": "reference",
+    "epic": "H-E5",
+    "quarter": "Q4",
+    "month": "M12",
+    "title": "2028 计划与预算基线",
+    "size": "M",
+    "dependsOn": [
+      "H-112"
+    ],
+    "acceptance": "下一年度目标、范围与 token 预算基线产出并评审；与 2.0 实际消耗对齐。",
+    "artifact": "docs/program/2028-baseline.md",
+    "leafMin": 9,
+    "leafMax": 13,
     "tokenM": 40,
     "status": "planned"
   }

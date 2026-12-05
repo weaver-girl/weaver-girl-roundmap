@@ -1,6 +1,7 @@
 import { program, tasks, months, tasksInMonth, tokensInMonth, controlTokenB, leafCount, epicCount } from "../../data/program";
 
 const meta = program.tokenModel;
+const avgControlM = Math.round((controlTokenB * 1000) / meta.controlTasks);
 
 export function ProgramOverview() {
   return (
@@ -57,7 +58,7 @@ export function ProgramOverview() {
           <ul className="token-split-legend">
             <li>
               <i className="dot dot-control" aria-hidden="true" />
-              控制层 {meta.controlTokenB}B · 112 个任务 × 平均 55M
+              控制层 {meta.controlTokenB}B · {meta.controlTasks} 个任务 × 平均 {avgControlM}M
             </li>
             <li>
               <i className="dot dot-leaf" aria-hidden="true" />
@@ -87,14 +88,16 @@ export function ProgramOverview() {
                 <td>{meta.controlTasks} 个</td>
                 <td>20 / 40 / 70 / 110M</td>
                 <td>{controlTokenB.toFixed(2)}B</td>
-                <td>6.2%</td>
+                <td>{meta.controlTokenB.toFixed(1)}%</td>
               </tr>
               <tr>
                 <th scope="row">叶子任务</th>
-                <td>1,293–1,842 个</td>
-                <td>48–68M</td>
-                <td>80.6–96.9B</td>
-                <td>88.8%</td>
+                <td>
+                  {leafCount.min.toLocaleString()}–{leafCount.max.toLocaleString()} 个
+                </td>
+                <td>{meta.avgLeafTokenM.replace(" / 叶子", "")}</td>
+                <td>{meta.leafTokenB.toFixed(2)}B</td>
+                <td>{meta.leafTokenB.toFixed(1)}%</td>
               </tr>
               <tr>
                 <th scope="row">评审与返工储备</th>
