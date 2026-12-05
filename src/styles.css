@@ -235,6 +235,8 @@ p {
   font-size: clamp(17px, 2vw, 20px);
   line-height: 1.8;
   text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero-facts {
