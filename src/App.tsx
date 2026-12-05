@@ -3,6 +3,7 @@ import { ExternalIcon, MoonIcon, SunIcon, ThreadMark } from "./components/Icons"
 import { WovenHero } from "./components/WovenHero";
 import { LayerRow } from "./components/LayerRow";
 import { FamilyMap } from "./components/FamilyMap";
+import { ProgramSection } from "./components/program/ProgramSection";
 import { evidenceLinks, gaps, layers, meta, notDoing, phases } from "./content";
 
 const nav = [
@@ -11,6 +12,7 @@ const nav = [
   { href: "#gaps", label: "六个缺口" },
   { href: "#family", label: "家族" },
   { href: "#roadmap", label: "路线" },
+  { href: "#program", label: "执行计划" },
   { href: "#evidence", label: "依据" },
 ];
 
@@ -89,27 +91,32 @@ function App() {
             </h1>
             <p className="hero-lede">
               引擎已经是一流的切面底座；产品架构缺的不是更多插件，而是三块平台拼图：
-              产品层契约、管控面、证据面。
+              产品层契约、管控面、证据面。下面把这三块展开成 12 个月、100B token 的年度程序。
             </p>
 
             <dl className="hero-facts">
               <div>
-                <dt>八层</dt>
-                <dd>拼图盘点，从引擎到生态</dd>
+                <dt>12 个月</dt>
+                <dd>2026-12 → 2027-11 执行计划</dd>
               </div>
               <div>
-                <dt>六个</dt>
-                <dd>结构性缺口，按影响排序</dd>
+                <dt>8 条流</dt>
+                <dd>43 个 epic / 112 个控制任务</dd>
               </div>
               <div>
-                <dt>三阶段</dt>
-                <dd>P0 / P1 / P2，每项带验收</dd>
+                <dt>100B</dt>
+                <dd>token 容量，35% 用于验证</dd>
               </div>
             </dl>
 
-            <a className="hero-link" href="#gaps">
-              直接看六个结构性缺口
-            </a>
+            <div className="hero-actions">
+              <a className="hero-link" href="#program">
+                直接看年度执行计划
+              </a>
+              <a className="hero-link hero-link-sub" href="#gaps">
+                或先看六个结构性缺口
+              </a>
+            </div>
           </div>
 
           <WovenHero />
@@ -270,6 +277,8 @@ function App() {
             ))}
           </div>
         </section>
+
+        <ProgramSection />
 
         <section className="section" id="not-doing">
           <header className="section-head">

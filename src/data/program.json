@@ -1,0 +1,857 @@
+{
+  "version": "2026.12-plan-v2",
+  "start": "2026-12-07",
+  "end": "2027-11-30",
+  "baseline": "main @ 1827a8c1",
+  "tokenModel": {
+    "totalB": 100,
+    "days": 365,
+    "avgPerDayM": 274,
+    "peakPerDayM": 420,
+    "streams": "24–40 条并行 agent 流",
+    "controlTasks": 112,
+    "controlTokenB": 6.15,
+    "leafTasks": "1,293–1,842 个叶子任务",
+    "leafTokenB": 88.85,
+    "avgLeafTokenM": "48–68M / 叶子",
+    "verificationShare": "35%",
+    "reserveB": 5,
+    "assumptions": [
+      "100B 是容量上限，不是必须烧完的指标；没有通过质量门的 token 视为沉没成本。",
+      "平均每条 agent 流每天 7–11M token，24 条流约 200M/天，峰值 40 条流约 420M/天。",
+      "每个控制任务拆成 8–20 个叶子任务；叶子任务必须带验收命令与证据目录，否则不进入队列。",
+      "约 35% 预算花在测试、复现、评审与返工；把验证当第一类工作，而不是收尾工作。",
+      "每两周按工作流重分配预算；连续两周 burn 超过 120% 的工作流强制降速复盘。"
+    ],
+    "decomposition": [
+      {
+        "step": "1. 控制任务",
+        "detail": "本页 112 个任务是计划层：一个任务对应一个可验收的工程结果，粒度为 1–3 周。"
+      },
+      {
+        "step": "2. 规格包",
+        "detail": "领取任务时先写 tasks/<id>/spec.md：目标、非目标、涉及模块、接口变更、测试计划、回滚方案。"
+      },
+      {
+        "step": "3. 叶子任务",
+        "detail": "按 spec 拆成 8–20 个叶子，每个叶子 ≤ 1 天，带 acceptance 命令和 evidence 路径，写入 tasks/<id>/leaves.json。"
+      },
+      {
+        "step": "4. 并行执行",
+        "detail": "每条 agent 流只领一个叶子；WIP 上限 8；同一文件的并发修改用 pathspec 提交隔离。"
+      },
+      {
+        "step": "5. 验证与证据",
+        "detail": "叶子完成后先跑 acceptance，再交独立 verifier 复跑；证据落到 evidence/，失败自动回到队列。"
+      },
+      {
+        "step": "6. 收口",
+        "detail": "控制任务的所有叶子通过后，生成 summary.md 与 release note 片段，进入周门禁评审。"
+      }
+    ]
+  },
+  "quarters": [
+    {
+      "id": "Q1",
+      "months": "M1–M3 · 2026-12 → 2027-02",
+      "theme": "契约与地基",
+      "focus": "冻结 api 2.0、控制面协议、JIT 复现；先把“大家共用什么”定下来。"
+    },
+    {
+      "id": "Q2",
+      "months": "M4–M6 · 2027-03 → 2027-05",
+      "theme": "多产品与证据",
+      "focus": "命名空间、优先级、配额；TOP 20 插件 smoke；控制面 beta 与热加载原型。"
+    },
+    {
+      "id": "Q3",
+      "months": "M7–M9 · 2027-06 → 2027-08",
+      "theme": "稳定与交付",
+      "focus": "JIT 修复、hot-add GA、性能预算、Central/SBOM、控制面 GA、30 个 verified 插件。"
+    },
+    {
+      "id": "Q4",
+      "months": "M10–M12 · 2027-09 → 2027-11",
+      "theme": "生态与 2.0",
+      "focus": "示例、目录、模板 2.0、第二参考产品、案例与 2.0 GA。"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "contract",
+      "code": "A",
+      "name": "产品契约",
+      "short": "api 2.0",
+      "accent": "jade",
+      "mission": "把每个产品都要重造的原语收成 api 2.0 的公共契约，让第二个产品不再交“第一个产品税”。",
+      "gapRefs": ["01"],
+      "quarters": ["Q1", "Q2"],
+      "tokenB": 13,
+      "share": 13,
+      "outcomes": [
+        "Finding / RuleDescriptor / SourceRegistry / SinkRegistry / TaintPosition / TaintTag 成为公开契约。",
+        "TCK 覆盖契约的全部生命周期，任何实现都能用同一套测试验收。",
+        "open-iast 删除重复模型，成为 api 2.0 的第一个真实消费者。"
+      ],
+      "exitCriteria": [
+        "api 2.0 在 M3 冻结，之后只允许向后兼容的新增。",
+        "TCK ≥ 60 个用例，覆盖注册、匹配、传播、finding、sanitizer、并发。",
+        "open-iast 主分支在 M5 前完成迁移，重复模型删除，bench 全绿。",
+        "japicmp 门禁覆盖全部契约模块，破坏性变更必须走弃用周期。"
+      ],
+      "dependencies": ["无；这是所有其他工作流的前置"],
+      "metrics": ["契约测试 0 → 60", "重复模型 7 类 → 0", "第二消费者编译 0 → 1"],
+      "epics": [
+        {
+          "id": "A-E1",
+          "title": "范围与兼容策略",
+          "quarter": "Q1",
+          "outcome": "用 ADR 固定 api 2.0 的边界：什么进底座、什么留产品、如何弃用。",
+          "tasks": ["A-101"]
+        },
+        {
+          "id": "A-E2",
+          "title": "Finding 与规则模型",
+          "quarter": "Q1",
+          "outcome": "finding 带 ruleId/severity/confidence/CWE/fingerprint；规则可描述源、汇、传播与净化。",
+          "tasks": ["A-102", "A-103", "A-107"]
+        },
+        {
+          "id": "A-E3",
+          "title": "污点位置与标签",
+          "quarter": "Q1",
+          "outcome": "位置、路径段、tag/untag 成为契约，finding 能表达传播路径而不是终态切片。",
+          "tasks": ["A-104", "A-105"]
+        },
+        {
+          "id": "A-E4",
+          "title": "注册表与事件管线",
+          "quarter": "Q1",
+          "outcome": "源/汇/规则注册表 + finding 事件管线，兼容现有 SinkObserver。",
+          "tasks": ["A-106", "A-109"]
+        },
+        {
+          "id": "A-E5",
+          "title": "稳定性与 TCK",
+          "quarter": "Q1",
+          "outcome": "API 分级注解、japicmp 基线、TCK 骨架与 100% 覆盖。",
+          "tasks": ["A-108", "A-110", "A-111", "A-115"]
+        },
+        {
+          "id": "A-E6",
+          "title": "迁移与文档",
+          "quarter": "Q1–Q2",
+          "outcome": "open-iast 迁移路径可执行，重复模型删除，契约文档可独立阅读。",
+          "tasks": ["A-112", "A-113", "A-114"]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "code": "B",
+      "name": "管控面",
+      "short": "control plane",
+      "accent": "gold",
+      "mission": "让 agent 能被远程配置、灰度、回滚和审计，而不是只读本地 YAML。",
+      "gapRefs": ["02"],
+      "quarters": ["Q1", "Q2", "Q3"],
+      "tokenB": 15,
+      "share": 15,
+      "outcomes": [
+        "一份 opt-in 的控制面契约：agent 身份、签名规则包、版本、灰度、离线回退。",
+        "一个可独立部署的参考 server，不把底座变成 SaaS 后端。",
+        "100 agent 舰队演示：5%→100% 灰度、60 秒回滚、全链路审计。"
+      ],
+      "exitCriteria": [
+        "规则包签名验证失败时 agent 拒绝应用并告警。",
+        "断网时自动回退 last-known-good，恢复后按版本号幂等同步。",
+        "灰度、暂停、回滚、kill switch 四个动作在演示环境可重复执行。",
+        "所有变更带 operator 身份、时间、前后版本，审计日志可导出。"
+      ],
+      "dependencies": ["A 契约（规则包 schema 依赖 RuleDescriptor）"],
+      "metrics": ["可管控 agent 0 → 100", "灰度发布 < 5 分钟", "回滚 < 60 秒", "审计覆盖 0 → 100%"],
+      "epics": [
+        {
+          "id": "B-E1",
+          "title": "协议与包格式",
+          "quarter": "Q1",
+          "outcome": "pull 为主的控制面协议、版本化规则包 JSON Schema、签名与验签。",
+          "tasks": ["B-101", "B-102", "B-103"]
+        },
+        {
+          "id": "B-E2",
+          "title": "身份与传输",
+          "quarter": "Q1",
+          "outcome": "agent 注册、身份证书、mTLS、轮换与吊销。",
+          "tasks": ["B-104", "B-105"]
+        },
+        {
+          "id": "B-E3",
+          "title": "参考 server 与分发",
+          "quarter": "Q1–Q2",
+          "outcome": "最小 server、ETag 配置分发、规则原子应用、离线回退。",
+          "tasks": ["B-106", "B-107", "B-108", "B-109"]
+        },
+        {
+          "id": "B-E4",
+          "title": "发布控制",
+          "quarter": "Q2",
+          "outcome": "分批/灰度、暂停、回滚、kill switch，状态机可观测。",
+          "tasks": ["B-110", "B-111"]
+        },
+        {
+          "id": "B-E5",
+          "title": "舰队与审计",
+          "quarter": "Q2–Q3",
+          "outcome": "清单、心跳、健康聚合、漂移检测、RBAC 与审计。",
+          "tasks": ["B-112", "B-113", "B-114"]
+        },
+        {
+          "id": "B-E6",
+          "title": "首个消费者",
+          "quarter": "Q3",
+          "outcome": "open-iast-console 接入控制面，100 agent 端到端演示。",
+          "tasks": ["B-115"]
+        }
+      ]
+    },
+    {
+      "id": "isolation",
+      "code": "C",
+      "name": "多产品隔离",
+      "short": "multi-product",
+      "accent": "rose",
+      "mission": "把“一个 JVM 装多个产品”从口号变成有命名空间、优先级、配额和权限的运行契约。",
+      "gapRefs": ["03"],
+      "quarters": ["Q2", "Q3"],
+      "tokenB": 12,
+      "share": 12,
+      "outcomes": [
+        "产品清单声明身份、版本、能力与切点范围，加载时校验。",
+        "跨产品拦截有确定的优先级与冲突策略，不靠加载顺序。",
+        "单产品可限流、熔断、下线；故障不扩散到同 JVM 的其他产品。"
+      ],
+      "exitCriteria": [
+        "两个产品声明同一批切点时，结果由策略决定且可复现。",
+        "单产品触发配额上限后被降级，其他产品 p99 不受影响。",
+        "kill switch 后该产品的 advice 全部失效，卸载后类加载器可回收。",
+        "越权声明切点被拒绝并产生审计事件。"
+      ],
+      "dependencies": ["A 契约（ProductManifest 依赖 api 2.0）", "D 证据（isolation-goat 扩面）"],
+      "metrics": ["同 JVM 产品 1 → 2+", "冲突场景覆盖 0 → 20", "卸载回收率 100%", "越权拦截 100%"],
+      "epics": [
+        {
+          "id": "C-E1",
+          "title": "命名空间与清单",
+          "quarter": "Q2",
+          "outcome": "产品 id、版本、能力、切点声明进入 manifest，并在加载时建立命名空间。",
+          "tasks": ["C-101", "C-102"]
+        },
+        {
+          "id": "C-E2",
+          "title": "拦截调度",
+          "quarter": "Q2",
+          "outcome": "优先级、冲突策略、有序 hook 链与 veto，语义有测试锁定。",
+          "tasks": ["C-103", "C-104", "C-105"]
+        },
+        {
+          "id": "C-E3",
+          "title": "配额与韧性",
+          "quarter": "Q2",
+          "outcome": "每产品配额、执行时间/事件速率限制、熔断与降级。",
+          "tasks": ["C-106", "C-107", "C-108"]
+        },
+        {
+          "id": "C-E4",
+          "title": "生命周期",
+          "quarter": "Q2–Q3",
+          "outcome": "kill switch、drain、卸载与类加载器回收验证。",
+          "tasks": ["C-109", "C-110"]
+        },
+        {
+          "id": "C-E5",
+          "title": "权限边界",
+          "quarter": "Q3",
+          "outcome": "产品只能碰自己声明的切点；禁止包/类策略可配置。",
+          "tasks": ["C-111", "C-112"]
+        },
+        {
+          "id": "C-E6",
+          "title": "对抗验证",
+          "quarter": "Q3",
+          "outcome": "泄漏审计 + 多产品 isolation-goat + 双产品演示。",
+          "tasks": ["C-113", "C-114", "C-115"]
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "code": "D",
+      "name": "插件覆盖",
+      "short": "coverage",
+      "accent": "jade",
+      "mission": "把 126 个插件的数量优势，换成可复跑的覆盖证据。",
+      "gapRefs": ["04"],
+      "quarters": ["Q1", "Q2", "Q3"],
+      "tokenB": 19,
+      "share": 19,
+      "outcomes": [
+        "每个插件有元数据、分级、testedVersions 与证据链接。",
+        "TOP 30 插件有 smoke 应用与 plugin-specific counter 断言。",
+        "JDK 8/11/17/21 与主流框架版本进入 CI 矩阵，漂移自动告警。"
+      ],
+      "exitCriteria": [
+        "verified 插件 ≥ 30，community ≥ 60，experimental 全部有元数据。",
+        "126 个内置插件 100% 有 testedVersions；0 个“只断言注册”的 verified。",
+        "CI 矩阵覆盖 4 个 JDK，兼容矩阵自动生成，漂移 24 小时内告警。",
+        "字节码 verifier 与结构断言进入默认门禁。"
+      ],
+      "dependencies": ["E 稳定（verifier/CI 复用）", "A 契约（插件元数据 schema 对齐）"],
+      "metrics": ["verified 2 → 30", "元数据 0 → 126", "JDK 1 → 4", "自动矩阵 0 → 1"],
+      "epics": [
+        {
+          "id": "D-E1",
+          "title": "元数据与分级",
+          "quarter": "Q1",
+          "outcome": "插件元数据 schema、三级定义、126 个插件 testedVersions 回填。",
+          "tasks": ["D-101", "D-102", "D-114"]
+        },
+        {
+          "id": "D-E2",
+          "title": "Harness 与断言",
+          "quarter": "Q1–Q2",
+          "outcome": "Harness 2.0 默认真实织入，plugin-specific counter、结构断言、verifier。",
+          "tasks": ["D-103", "D-104", "D-106", "D-113"]
+        },
+        {
+          "id": "D-E3",
+          "title": "Smoke 矩阵",
+          "quarter": "Q2–Q3",
+          "outcome": "TOP 10 → TOP 20 → TOP 30 的真实应用与断言。",
+          "tasks": ["D-105", "D-107", "D-108"]
+        },
+        {
+          "id": "D-E4",
+          "title": "CI 矩阵",
+          "quarter": "Q2–Q3",
+          "outcome": "JDK 8/11/17/21 与框架版本网格，失败可定位到插件/版本。",
+          "tasks": ["D-109", "D-110"]
+        },
+        {
+          "id": "D-E5",
+          "title": "兼容矩阵自动化",
+          "quarter": "Q2–Q3",
+          "outcome": "从测试结果生成 compatibility-matrix，漂移检测与告警。",
+          "tasks": ["D-111", "D-112"]
+        },
+        {
+          "id": "D-E6",
+          "title": "插件 SDK",
+          "quarter": "Q3",
+          "outcome": "模板与 SDK 升级到 api 2.0，第三方可按 verified 标准自测。",
+          "tasks": ["D-115"]
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "code": "E",
+      "name": "稳定性",
+      "short": "JIT & runtime",
+      "accent": "gold",
+      "mission": "消灭 JIT 崩溃、热加载失效和线程手递缺口，给出可执行的开销预算。",
+      "gapRefs": ["05"],
+      "quarters": ["Q1", "Q2", "Q3"],
+      "tokenB": 12,
+      "share": 12,
+      "outcomes": [
+        "C2 编译织入方法不再 SIGSEGV，JDK 矩阵有回归探针。",
+        "运行期新增 jar 能重织已加载类，hot-add 有回滚路径。",
+        "性能与内存预算进入 CI，超预算即失败。"
+      ],
+      "exitCriteria": [
+        "4 个 JDK 上 72 小时 soak 无 SIGSEGV、无 metaspace OOM。",
+        "hot-add 在 3 类典型框架上命中已加载类，回滚 < 30 秒。",
+        "基准开销 p99 < 2%，内存增长 < 5%，写入 CI。",
+        "模糊测试语料 ≥ 10k，verifier 0 崩溃。"
+      ],
+      "dependencies": ["A 契约（advice 签名稳定后才能做性能基线）"],
+      "metrics": ["SIGSEGV 复现 1 → 0", "hot-add 0 → 3 框架", "开销基线 0 → 1", "fuzz 语料 0 → 10k"],
+      "epics": [
+        {
+          "id": "E-E1",
+          "title": "JIT 崩溃",
+          "quarter": "Q1",
+          "outcome": "最小复现、根因 ADR、修复与 CI 探针。",
+          "tasks": ["E-101", "E-102", "E-103", "E-104"]
+        },
+        {
+          "id": "E-E2",
+          "title": "热加载",
+          "quarter": "Q2",
+          "outcome": "hot-add 重织设计、实现、测试与回滚。",
+          "tasks": ["E-105", "E-106", "E-107"]
+        },
+        {
+          "id": "E-E3",
+          "title": "织入完整性",
+          "quarter": "Q1–Q2",
+          "outcome": "构造器 throwable/exit、线程手递矩阵与修复。",
+          "tasks": ["E-108", "E-109", "E-110"]
+        },
+        {
+          "id": "E-E4",
+          "title": "性能预算",
+          "quarter": "Q2",
+          "outcome": "JMH 套件与 CI 预算，覆盖核心插件路径。",
+          "tasks": ["E-111", "E-112"]
+        },
+        {
+          "id": "E-E5",
+          "title": "内存与模糊",
+          "quarter": "Q3",
+          "outcome": "metaspace/泄漏预算、模糊测试语料、verifier 进 CI。",
+          "tasks": ["E-113", "E-114"]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "code": "F",
+      "name": "交付与供应链",
+      "short": "supply chain",
+      "accent": "rose",
+      "mission": "让第三方能签名、可追溯、可离线地安装和升级。",
+      "gapRefs": ["06"],
+      "quarters": ["Q2", "Q3"],
+      "tokenB": 9,
+      "share": 9,
+      "outcomes": [
+        "Maven Central 正式坐标、BOM、签名与 sources/javadoc。",
+        "SBOM、provenance、可复现构建、air-gap 安装包。",
+        "端点 TLS/mTLS/RBAC，升级与回滚有工具。"
+      ],
+      "exitCriteria": [
+        "第三方仅用 Central 坐标即可构建插件与 agent。",
+        "每个 release 附 SBOM 与 provenance，构建可复现。",
+        "air-gap 包在无外网环境完成安装、升级、回滚。",
+        "端点默认拒绝无凭证访问，审计可查。"
+      ],
+      "dependencies": ["A 契约（发布物坐标稳定）", "D 证据（发布前跑 verified 矩阵）"],
+      "metrics": ["Central 0 → 1", "SBOM 0 → 100% release", "air-gap 0 → 1", "端点鉴权 0 → 3 种"],
+      "epics": [
+        {
+          "id": "F-E1",
+          "title": "发布",
+          "quarter": "Q2",
+          "outcome": "坐标、签名、sources/javadoc、BOM、自动化发布。",
+          "tasks": ["F-101", "F-102", "F-103", "F-104"]
+        },
+        {
+          "id": "F-E2",
+          "title": "供应链",
+          "quarter": "Q2–Q3",
+          "outcome": "SBOM、SLSA provenance、可复现构建。",
+          "tasks": ["F-105", "F-106", "F-107"]
+        },
+        {
+          "id": "F-E3",
+          "title": "交付形态",
+          "quarter": "Q2–Q3",
+          "outcome": "容器/Helm 加固、air-gap 包。",
+          "tasks": ["F-108", "F-109", "F-110"]
+        },
+        {
+          "id": "F-E4",
+          "title": "端点安全",
+          "quarter": "Q3",
+          "outcome": "TLS/mTLS、RBAC、密钥轮换。",
+          "tasks": ["F-111", "F-112"]
+        },
+        {
+          "id": "F-E5",
+          "title": "可运维",
+          "quarter": "Q3",
+          "outcome": "OTel semconv 对齐、升级/回滚工具。",
+          "tasks": ["F-113", "F-114"]
+        }
+      ]
+    },
+    {
+      "id": "ecosystem",
+      "code": "G",
+      "name": "生态与采用",
+      "short": "adoption",
+      "accent": "jade",
+      "mission": "把第一次插件开发的时间压到 30 分钟以内，让第三方不靠读源码接入。",
+      "gapRefs": ["06"],
+      "quarters": ["Q2", "Q3", "Q4"],
+      "tokenB": 7,
+      "share": 7,
+      "outcomes": [
+        "3 个可运行示例：IAST、RASP、审计/韧性。",
+        "可检索的插件目录与模板 2.0。",
+        "从零到第一个插件 < 30 分钟的文档路径。"
+      ],
+      "exitCriteria": [
+        "新开发者按 quick start 在 30 分钟内跑通模板插件。",
+        "3 个示例有 CI、有 README、有可复现命令。",
+        "插件目录索引 ≥ 30 个 verified 插件，支持按框架/版本筛选。",
+        "RFC 流程至少处理 5 个社区决策。"
+      ],
+      "dependencies": ["A 契约", "D 覆盖（目录数据）", "F 交付（发布坐标）"],
+      "metrics": ["示例 1 → 3", "目录 0 → 1", "上手时间 2h → 30min", "RFC 0 → 5"],
+      "epics": [
+        {
+          "id": "G-E1",
+          "title": "示例",
+          "quarter": "Q2–Q3",
+          "outcome": "IAST、RASP、审计/韧性三个可运行场景。",
+          "tasks": ["G-101", "G-102", "G-103"]
+        },
+        {
+          "id": "G-E2",
+          "title": "插件目录",
+          "quarter": "Q3",
+          "outcome": "目录 schema、索引 API/UI、按框架与版本筛选。",
+          "tasks": ["G-104", "G-105"]
+        },
+        {
+          "id": "G-E3",
+          "title": "开发者入口",
+          "quarter": "Q3–Q4",
+          "outcome": "模板 2.0、quick start、Spring Boot starter、安装器。",
+          "tasks": ["G-106", "G-107", "G-110", "G-111"]
+        },
+        {
+          "id": "G-E4",
+          "title": "文档与治理",
+          "quarter": "Q3–Q4",
+          "outcome": "Cookbook、API reference、RFC/贡献流程、官网叙事。",
+          "tasks": ["G-108", "G-109", "G-112"]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "code": "H",
+      "name": "参考验证",
+      "short": "reference",
+      "accent": "gold",
+      "mission": "用 open-iast 和第二个产品验证契约，而不是自说自话。",
+      "gapRefs": ["01", "02", "03"],
+      "quarters": ["Q1", "Q2", "Q3", "Q4"],
+      "tokenB": 8,
+      "share": 8,
+      "outcomes": [
+        "open-iast 完成 api 2.0 与控制面迁移。",
+        "第二个产品只依赖公开 API，证明契约可复用。",
+        "双产品同 JVM、bench 全绿、案例可公开。"
+      ],
+      "exitCriteria": [
+        "open-iast 主分支无重复模型，bench 2,812 例全绿。",
+        "第二产品不使用任何 internal API，编译期即证明。",
+        "双产品同 JVM 运行 72 小时无相互干扰。",
+        "2.0 GA checklist 全部勾选，案例与迁移指南发布。"
+      ],
+      "dependencies": ["A/B/C/D 的产出；H 是它们的验收用户"],
+      "metrics": ["参考产品 1 → 2", "双产品 0 → 1", "bench 通过率 100%", "案例 0 → 1"],
+      "epics": [
+        {
+          "id": "H-E1",
+          "title": "open-iast 迁移",
+          "quarter": "Q1–Q2",
+          "outcome": "兼容分支、finding/rule 迁移、position/tag 迁移。",
+          "tasks": ["H-101", "H-102", "H-103"]
+        },
+        {
+          "id": "H-E2",
+          "title": "控制面消费",
+          "quarter": "Q3",
+          "outcome": "open-iast 作为控制面第一个消费者。",
+          "tasks": ["H-104"]
+        },
+        {
+          "id": "H-E3",
+          "title": "第二产品",
+          "quarter": "Q2–Q3",
+          "outcome": "RFC、MVP、加固，全程只用公开 API。",
+          "tasks": ["H-105", "H-106", "H-107"]
+        },
+        {
+          "id": "H-E4",
+          "title": "交叉验证",
+          "quarter": "Q3–Q4",
+          "outcome": "双产品场景、bench 套件、舰队演示。",
+          "tasks": ["H-108", "H-109", "H-110"]
+        },
+        {
+          "id": "H-E5",
+          "title": "收尾",
+          "quarter": "Q4",
+          "outcome": "案例、迁移指南、2.0 GA checklist。",
+          "tasks": ["H-111", "H-112"]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "G0",
+      "month": "M1",
+      "date": "2026-12-31",
+      "name": "计划冻结",
+      "release": "backlog v1",
+      "exit": [
+        "112 个控制任务全部有 owner、验收与证据路径。",
+        "ADR 模板、质量门禁、token 账本上线。",
+        "api 2.0 范围 RFC 通过评审。"
+      ]
+    },
+    {
+      "id": "G1",
+      "month": "M3",
+      "date": "2027-02-28",
+      "name": "契约冻结",
+      "release": "1.2.0",
+      "exit": [
+        "api 2.0 冻结，TCK 骨架可跑。",
+        "控制面协议 v1 与参考 server MVP。",
+        "JIT SIGSEGV 有最小复现。",
+        "open-iast 迁移分支编译通过。"
+      ]
+    },
+    {
+      "id": "G2",
+      "month": "M6",
+      "date": "2027-05-31",
+      "name": "多产品 alpha",
+      "release": "1.3.0",
+      "exit": [
+        "命名空间、优先级、配额 MVP；双产品 demo。",
+        "控制面 beta：灰度/回滚/离线回退。",
+        "20 个 verified 插件；JDK 4 版本 CI。",
+        "hot-add 原型命中已加载类。"
+      ]
+    },
+    {
+      "id": "G3",
+      "month": "M9",
+      "date": "2027-08-31",
+      "name": "可运营平台",
+      "release": "2.0.0-rc.1",
+      "exit": [
+        "控制面 GA；100 agent 舰队演示。",
+        "JIT 修复与 hot-add GA；性能/内存预算进 CI。",
+        "Central、SBOM、provenance、air-gap 可用。",
+        "30 个 verified 插件；第二产品 MVP。"
+      ]
+    },
+    {
+      "id": "G4",
+      "month": "M12",
+      "date": "2027-11-30",
+      "name": "2.0 GA",
+      "release": "2.0.0",
+      "exit": [
+        "双产品同 JVM 72 小时稳定。",
+        "3 个示例、插件目录、模板 2.0 上线。",
+        "案例、迁移指南、2.0 GA checklist 完成。",
+        "下一年度计划与预算基线产出。"
+      ]
+    }
+  ],
+  "budget": [
+    {
+      "id": "A",
+      "name": "产品契约",
+      "tokenB": 13,
+      "share": 13,
+      "rationale": "契约是复用杠杆；前 3 个月集中投入，避免后面每个产品重复造模型。"
+    },
+    {
+      "id": "B",
+      "name": "管控面",
+      "tokenB": 15,
+      "share": 15,
+      "rationale": "从零建协议、server、身份、灰度、审计；是“库→平台”的分水岭。"
+    },
+    {
+      "id": "C",
+      "name": "多产品隔离",
+      "tokenB": 12,
+      "share": 12,
+      "rationale": "核心卖点的闭环；需要对抗测试与权限边界，不能只做 classloader。"
+    },
+    {
+      "id": "D",
+      "name": "插件覆盖",
+      "tokenB": 19,
+      "share": 19,
+      "rationale": "126 个插件的长尾最耗 token；用分级和自动化把广度换成可信度。"
+    },
+    {
+      "id": "E",
+      "name": "稳定性",
+      "tokenB": 12,
+      "share": 12,
+      "rationale": "JIT/热加载是底座级风险；复现、修复、长期 soak 都需要持续预算。"
+    },
+    {
+      "id": "F",
+      "name": "交付与供应链",
+      "tokenB": 9,
+      "share": 9,
+      "rationale": "Central、SBOM、air-gap、端点安全；是第三方敢用的最低门槛。"
+    },
+    {
+      "id": "G",
+      "name": "生态与采用",
+      "tokenB": 7,
+      "share": 7,
+      "rationale": "示例、目录、模板、文档；单位 token 的采用回报最高。"
+    },
+    {
+      "id": "H",
+      "name": "参考验证",
+      "tokenB": 8,
+      "share": 8,
+      "rationale": "open-iast 与第二产品是契约的验收用户；不验证就等于没做。"
+    },
+    {
+      "id": "P",
+      "name": "计划与评审储备",
+      "tokenB": 5,
+      "share": 5,
+      "rationale": "跨工作流评审、返工、事故、季度重规划；不分配给具体工作流。"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "title": "JIT 崩溃根因在 Q1 内无法定位",
+      "likelihood": "中",
+      "impact": "高",
+      "trigger": "M2 结束仍无稳定最小复现，或修复在 JDK 矩阵上回归。",
+      "mitigation": "冻结新织入形态；提供 -XX:TieredStopAtLevel=1 与 verifier 兜底；把复现缩到单方法并引入 JIT 日志对比。",
+      "owner": "E"
+    },
+    {
+      "id": "R2",
+      "title": "api 2.0 破坏 open-iast 现有行为",
+      "likelihood": "高",
+      "impact": "高",
+      "trigger": "迁移分支 bench 通过率 < 95%，或出现无法桥接的语义差异。",
+      "mitigation": "双跑桥接层；先加新 API 再弃用旧 API；每个破坏性变更配迁移脚本与 bench 对照。",
+      "owner": "A / H"
+    },
+    {
+      "id": "R3",
+      "title": "控制面范围蔓延成 SaaS 后端",
+      "likelihood": "中",
+      "impact": "中",
+      "trigger": "参考 server 出现多租户计费、长期存储、复杂 UI 需求。",
+      "mitigation": "契约与参考实现分离；server 只做最小闭环；产品需求进 open-iast-console，不进底座。",
+      "owner": "B"
+    },
+    {
+      "id": "R4",
+      "title": "插件覆盖长尾拖垮进度",
+      "likelihood": "高",
+      "impact": "中",
+      "trigger": "TOP 20 之外仍有大量插件要求 verified。",
+      "mitigation": "三级分层；verified 只给 TOP 30；其余用元数据 + 自动冒烟，不承诺框架级断言。",
+      "owner": "D"
+    },
+    {
+      "id": "R5",
+      "title": "token 消耗高但不收敛",
+      "likelihood": "中",
+      "impact": "高",
+      "trigger": "连续两周 merged task 数下降而 burn 上升。",
+      "mitigation": "WIP 上限 8；每个任务先写 spec 与 acceptance；超过 3 倍 envelope 强制停线复盘。",
+      "owner": "P"
+    },
+    {
+      "id": "R6",
+      "title": "多产品隔离存在未发现的串扰",
+      "likelihood": "中",
+      "impact": "高",
+      "trigger": "isolation-goat 出现跨产品状态泄漏或卸载后类仍被引用。",
+      "mitigation": "对抗测试先行；每产品独立 classloader + 命名空间；引用链审计与 heap dump 门禁。",
+      "owner": "C"
+    },
+    {
+      "id": "R7",
+      "title": "远程规则包成为供应链攻击面",
+      "likelihood": "中",
+      "impact": "高",
+      "trigger": "签名校验可绕过，或私钥管理无轮换。",
+      "mitigation": "强制签名 + 短周期密钥 + mTLS；拒绝未签名包；审计所有应用与回滚。",
+      "owner": "B / F"
+    },
+    {
+      "id": "R8",
+      "title": "维护者成为评审瓶颈",
+      "likelihood": "高",
+      "impact": "中",
+      "trigger": "PR 平均等待 > 48 小时，或同一决策反复讨论。",
+      "mitigation": "agent verifier + 人类只审架构与风险；RFC/ADR 预决策；每周固定评审窗口。",
+      "owner": "P"
+    },
+    {
+      "id": "R9",
+      "title": "上游框架升级导致插件静默失效",
+      "likelihood": "高",
+      "impact": "中",
+      "trigger": "兼容矩阵漂移告警，或 smoke 在 nightly 失败。",
+      "mitigation": "testedVersions + 漂移检测；nightly 矩阵；verified 插件必须有版本上限与失效降级。",
+      "owner": "D"
+    },
+    {
+      "id": "R10",
+      "title": "社区采用低于预期",
+      "likelihood": "中",
+      "impact": "中",
+      "trigger": "M9 仍无第三方插件，或 quick start 完成率低。",
+      "mitigation": "30 分钟上手路径；3 个示例；目录与模板；主动邀请 3 个外部团队试用并记录阻塞点。",
+      "owner": "G"
+    }
+  ],
+  "metrics": [
+    { "name": "verified 插件", "baseline": "2", "target": "30", "quarter": "Q3", "kind": "滞后" },
+    { "name": "插件元数据覆盖", "baseline": "0 / 126", "target": "126 / 126", "quarter": "Q3", "kind": "滞后" },
+    { "name": "JDK CI 矩阵", "baseline": "1", "target": "4", "quarter": "Q2", "kind": "领先" },
+    { "name": "契约测试（TCK）", "baseline": "0", "target": "60", "quarter": "Q1", "kind": "领先" },
+    { "name": "同 JVM 产品数", "baseline": "1", "target": "2+", "quarter": "Q3", "kind": "滞后" },
+    { "name": "可管控 agent", "baseline": "0", "target": "100", "quarter": "Q3", "kind": "滞后" },
+    { "name": "灰度发布耗时", "baseline": "无", "target": "< 5 分钟", "quarter": "Q3", "kind": "领先" },
+    { "name": "回滚耗时", "baseline": "无", "target": "< 60 秒", "quarter": "Q2", "kind": "领先" },
+    { "name": "运行时开销 p99", "baseline": "未测", "target": "< 2%", "quarter": "Q3", "kind": "滞后" },
+    { "name": "72h soak 崩溃", "baseline": "已知 SIGSEGV", "target": "0", "quarter": "Q3", "kind": "滞后" },
+    { "name": "第三方插件", "baseline": "0", "target": "5", "quarter": "Q4", "kind": "滞后" },
+    { "name": "从零到首个插件", "baseline": "约 2 小时", "target": "< 30 分钟", "quarter": "Q4", "kind": "滞后" }
+  ],
+  "gates": [
+    { "id": "G-COMPILE", "name": "编译", "check": "全模块 compile + javadoc，警告视为错误。", "blocks": "任何 PR" },
+    { "id": "G-UNIT", "name": "单元", "check": "新增/修改代码行覆盖 ≥ 80%，核心契约 ≥ 90%。", "blocks": "任何 PR" },
+    { "id": "G-INTEG", "name": "集成", "check": "受影响插件的 smoke 与 bench 通过。", "blocks": "插件/引擎变更" },
+    { "id": "G-BENCH", "name": "性能", "check": "JMH 开销与内存预算不回归超过 10%。", "blocks": "引擎/核心路径变更" },
+    { "id": "G-COMPAT", "name": "兼容", "check": "japicmp 无未声明的破坏性变更。", "blocks": "api 模块" },
+    { "id": "G-SEC", "name": "安全", "check": "依赖扫描、签名、SBOM、端点鉴权检查通过。", "blocks": "release" },
+    { "id": "G-DOCS", "name": "文档", "check": "变更附带用户文档与迁移说明。", "blocks": "公开 API/release" },
+    { "id": "G-EVIDENCE", "name": "证据", "check": "acceptance 命令与证据目录齐全，verifier 复跑通过。", "blocks": "控制任务收口" }
+  ],
+  "evidence": [
+    { "family": "Servlet / Spring MVC", "plugins": "servlet, springmvc", "now": "verified", "target": "verified", "smoke": "HTTP 入口 + 污点源", "quarter": "已有" },
+    { "family": "Spring WebFlux", "plugins": "spring-webflux, reactor", "now": "experimental", "target": "verified", "smoke": "响应式链路 + 上下文", "quarter": "Q3" },
+    { "family": "RPC", "plugins": "dubbo, grpc, feign", "now": "community", "target": "verified", "smoke": "跨进程污点 + 超时", "quarter": "Q2–Q3" },
+    { "family": "JDBC / 连接池", "plugins": "jdbc, druid, hikari", "now": "verified", "target": "verified", "smoke": "SQL sink + 参数化", "quarter": "Q2" },
+    { "family": "ORM", "plugins": "mybatis, hibernate, jpa", "now": "community", "target": "verified", "smoke": "SQL 生成 + 二级缓存", "quarter": "Q2–Q3" },
+    { "family": "Redis", "plugins": "jedis, lettuce", "now": "community", "target": "verified", "smoke": "命令 sink + 序列化", "quarter": "Q3" },
+    { "family": "MQ", "plugins": "kafka, rocketmq, rabbitmq, pulsar", "now": "experimental", "target": "verified", "smoke": "生产/消费污点", "quarter": "Q3–Q4" },
+    { "family": "调度", "plugins": "quartz, xxl-job", "now": "community", "target": "verified", "smoke": "任务入口 + 线程手递", "quarter": "Q3" },
+    { "family": "模板", "plugins": "freemarker, velocity, thymeleaf", "now": "experimental", "target": "community", "smoke": "渲染 sink + 转义", "quarter": "Q4" },
+    { "family": "安全框架", "plugins": "shiro, spring-security", "now": "experimental", "target": "community", "smoke": "认证/授权切点", "quarter": "Q4" }
+  ]
+}

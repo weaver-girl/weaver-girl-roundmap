@@ -2,11 +2,12 @@
   "name": "weaver-girl-roundmap",
   "private": true,
   "version": "1.0.0",
-  "description": "Weaver-Girl 产品架构补齐路线图：八层拼图、六个结构性缺口与 P0/P1/P2 计划。",
+  "description": "Weaver-Girl 产品架构路线图与 12 个月、100B token 的执行计划。",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "validate": "node scripts/validate-program.mjs",
+    "build": "npm run validate && tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
